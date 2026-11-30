@@ -1,9 +1,32 @@
 @import "tailwindcss";
-@theme { --color-paper:#f4f1e9; --color-ink:#20252b; --color-muted:#606b76; --color-line:#d0d3d6; --color-accent:#b74717; --font-sans:"Pretendard","Noto Sans KR",system-ui,sans-serif; --font-mono:"SFMono-Regular",Consolas,monospace; }
-@layer base { body{@apply bg-paper text-ink antialiased m-0;} button,a,input,textarea{outline-offset:4px;} button{cursor:pointer;} button:disabled{cursor:wait;opacity:.6;} input,textarea{@apply bg-white border border-line px-3 py-2 rounded-sm w-full;} h1,h2,h3{letter-spacing:-.04em;} pre{overflow-x:auto;tab-size:2;} ::selection{background:#eeb38e;} }
-@layer components { .content{@apply mx-auto max-w-6xl px-5 md:px-10;} .button{@apply inline-flex items-center justify-center bg-accent text-white px-5 py-3 rounded-sm text-sm font-semibold hover:bg-ink transition-colors;} .secondary{@apply inline-flex items-center justify-center border border-ink px-5 py-3 rounded-sm text-sm font-semibold hover:bg-white transition-colors;} .link{@apply underline underline-offset-4 hover:text-accent;} .code{@apply font-mono text-sm leading-7 border border-line p-5 bg-white;} }
+@theme { --color-paper:#f4f1e9; --color-surface:#ffffff; --color-ink:#20252b; --color-muted:#606b76; --color-line:#d0d3d6; --color-accent:#b74717; --color-on-accent:#ffffff; --color-chrome:#20252b; --color-on-chrome:#f4f1e9; --font-sans:"Pretendard","Noto Sans KR",system-ui,sans-serif; --font-mono:"SFMono-Regular",Consolas,monospace; }
+@layer base { body{@apply bg-paper text-ink antialiased m-0;} button,a,input,textarea{outline-offset:4px;} button{cursor:pointer;} button:disabled{cursor:wait;opacity:.6;} input,textarea{@apply bg-surface border border-line px-3 py-2 rounded-sm w-full;} h1,h2,h3{letter-spacing:-.04em;} pre{overflow-x:auto;tab-size:2;} ::selection{background:#eeb38e;} }
+@layer components { .content{@apply mx-auto max-w-6xl px-5 md:px-10;} .button{@apply inline-flex items-center justify-center bg-accent text-on-accent px-5 py-3 rounded-sm text-sm font-semibold hover:bg-ink transition-colors;} .secondary{@apply inline-flex items-center justify-center border border-ink px-5 py-3 rounded-sm text-sm font-semibold hover:bg-surface transition-colors;} .link{@apply underline underline-offset-4 hover:text-accent;} .code{@apply font-mono text-sm leading-7 border border-line p-5 bg-surface;} }
 
 @layer components { .eyebrow{@apply font-mono text-xs tracking-wider text-muted;} }
 @media(max-width:420px){.hero-title{font-size:2rem;}.code{font-size:.75rem;} }
 .content > * {min-width:0;}
 @media(max-width:767px){.grid{grid-template-columns:minmax(0,1fr);}}
+
+/* Standalone links get a 44px touch target on small screens; links inside running text keep their line height. */
+@media (max-width:767px){
+  .link:not(:is(p,li,span,td,small) .link){display:inline-flex;align-items:center;min-height:44px;}
+  .link.block:not(:is(p,li,span,td,small) .link){display:flex;}
+}
+.code-block + .code-block{margin-top:.75rem;}
+:is(p,ul,ol) + .code-block{margin-top:1rem;}
+
+/* Dark theme follows the operating system setting. */
+:root{color-scheme:light;}
+@media (prefers-color-scheme: dark){
+  :root{color-scheme:dark;
+    --color-paper:#15181c; --color-surface:#1e2227; --color-ink:#e9e5dc; --color-muted:#a0a9b3; --color-line:#353b43;
+    --color-accent:#e0743f; --color-on-accent:#15181c; --color-chrome:#2b3138; --color-on-chrome:#e9e5dc;}
+  ::selection{background:#7a3a1c;}
+  /* The wordmark is dark ink on white: invert it and drop the (now black) background. */
+  img[src="/logo_named.webp"]{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;}
+}
+/* Forge syntax colours */
+:root{--tok-keyword:#a8401a;--tok-type:#2f6690;--tok-string:#3f7a3a;--tok-number:#8a5a00;--tok-comment:#6b747d;}
+@media (prefers-color-scheme: dark){:root{--tok-keyword:#f0915e;--tok-type:#7fb3e0;--tok-string:#9ccf8a;--tok-number:#e2b65c;--tok-comment:#8a939c;}}
+.tok-keyword{color:var(--tok-keyword);font-weight:600;} .tok-type{color:var(--tok-type);} .tok-string{color:var(--tok-string);} .tok-number{color:var(--tok-number);} .tok-comment{color:var(--tok-comment);font-style:italic;}

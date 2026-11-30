@@ -26,7 +26,7 @@ export function useText() {
 export function LanguageSwitch() {
   const {language, setLanguage} = useLanguage();
   return <label className="text-sm flex items-center gap-2"><span className="sr-only">Language / 언어</span>
-    <select aria-label="Language / 언어" className="border border-line bg-paper px-2 py-1" value={language} onChange={event => setLanguage(event.target.value === 'ko' ? 'ko' : 'en')}>
+    <select aria-label="Language / 언어" className="border border-line bg-paper px-2 py-1 min-h-11 xl:min-h-0" value={language} onChange={event => setLanguage(event.target.value === 'ko' ? 'ko' : 'en')}>
       <option value="en">English</option><option value="ko">한국어</option>
     </select>
   </label>;

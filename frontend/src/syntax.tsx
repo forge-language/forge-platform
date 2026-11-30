@@ -1,3 +1,4 @@
+import {ForgeCode} from './forge-code';
 import {Title, Link, repo, type Go} from './home';
 import {useText} from './i18n';
 
@@ -97,7 +98,7 @@ export function Syntax({go}: {go: Go}) {
         {syntaxExamples.map(example => <section key={example.id} id={example.id} className="scroll-mt-8">
           <h2 className="text-2xl font-semibold mb-4">{t(example.en, example.ko)}</h2>
           <p className="text-muted leading-7 mb-5">{t(example.explainEn, example.explainKo)}</p>
-          <pre className="code"><code>{example.source}</code></pre>
+          <pre className="code"><ForgeCode source={example.source}/></pre>
           <p className="text-xs text-muted mt-4 mb-2">{t('Output','출력')}</p>
           <pre className="font-mono text-sm whitespace-pre-wrap border-l-2 border-line pl-4">{example.output}</pre>
         </section>)}
