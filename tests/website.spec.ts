@@ -4,6 +4,8 @@ test('community invite remains accessible across pages and narrow screens',async
   await page.setViewportSize({width,height:844});
   for (const path of ['/','/docs','/publish']) {
    await page.goto(path);
+   const menu=page.getByRole('button',{name:/^(Menu|메뉴)$/});
+   if(await menu.isVisible()){await expect(menu).toHaveAttribute('aria-expanded','false');await menu.click();await expect(menu).toHaveAttribute('aria-expanded','true');}
    const invite=page.getByRole('navigation',{name:/Main navigation|주 메뉴/}).getByRole('link',{name:'Discord'});
    await expect(invite).toBeVisible();
    await expect(invite).toHaveAttribute('href','https://discord.gg/sVRBHRtMPf');

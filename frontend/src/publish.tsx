@@ -15,12 +15,12 @@ function InspectionReport({result}: {result: InspectedPackage}) {
   const t = useText();
   const {manifest, inspection} = result;
   const commit = inspection.commit ?? inspection.git_commit ?? inspection.source_commit ?? String(manifest.git_commit ?? '');
-  return <article className="border-t border-line pt-6 mt-8" aria-label="저장소 검사 보고서">
+  return <article className="border-t border-line pt-6 mt-8" aria-label={t('Repository inspection report', '저장소 검사 보고서')}>
     <h2 className="text-2xl font-semibold mb-4">{t('Source inspection report', '소스 검사 결과')}</h2>
     <dl className="grid sm:grid-cols-[140px_1fr] gap-3 text-sm">
-      <dt className="text-muted">모듈</dt><dd>{String(manifest.name ?? '')} · {String(manifest.version ?? '')}</dd>
-      <dt className="text-muted">{t('Pinned commit', '고정 커밋')}</dt><dd className="font-mono break-all">{commit || '보고서에 커밋이 없습니다.'}</dd>
-      <dt className="text-muted">{t('Inspection status', '검사 상태')}</dt><dd>{inspection.status ?? '보고서 확인 필요'}</dd>
+      <dt className="text-muted">{t('Module', '모듈')}</dt><dd>{String(manifest.name ?? '')} · {String(manifest.version ?? '')}</dd>
+      <dt className="text-muted">{t('Pinned commit', '고정 커밋')}</dt><dd className="font-mono break-all">{commit || t('The report has no commit.', '보고서에 커밋이 없습니다.')}</dd>
+      <dt className="text-muted">{t('Inspection status', '검사 상태')}</dt><dd>{inspection.status ?? t('Check the report', '보고서 확인 필요')}</dd>
       {(inspection.inspected_at || inspection.checked_at) && <><dt className="text-muted">{t('Inspected at', '검사 시각')}</dt><dd>{new Date(inspection.inspected_at ?? inspection.checked_at ?? '').toLocaleString()}</dd></>}
     {typeof inspection.scanned_files === 'number' && <><dt className="text-muted">{t('Scanned files', '검사 파일')}</dt><dd>{inspection.scanned_files}개</dd></>}
     </dl>
@@ -73,7 +73,7 @@ export function Publish({user, logout, onLogin}: {user: RegistryUser | null; log
     try {
       // Registration rechecks the inspected immutable source, not a movable branch.
       const commit = inspected.manifest.git_commit ?? inspected.inspection.commit ?? inspected.inspection.git_commit ?? inspected.inspection.source_commit;
-      if (typeof commit !== 'string' || !/^[a-f0-9]{40}$/i.test(commit)) throw new Error('검사 보고서에 유효한 고정 커밋이 없습니다. 다시 검사하세요.');
+      if (typeof commit !== 'string' || !/^[a-f0-9]{40}$/i.test(commit)) throw new Error(t('The inspection report has no valid pinned commit. Inspect the repository again.', '검사 보고서에 유효한 고정 커밋이 없습니다. 다시 검사하세요.'));
       await api('/api/packages/register', {method: 'POST', body: JSON.stringify({...request, ref: commit, acknowledge_review: confirmed})});
       setSuccess(t('Release registered. Find it in the module registry.', '릴리스가 등록되었습니다. 모듈 목록에서 확인하세요.')); setConfirmed(false);
     } catch (cause) {setError(cause instanceof Error ? cause.message : String(cause));}
@@ -101,7 +101,7 @@ export function Publish({user, logout, onLogin}: {user: RegistryUser | null; log
     <form onSubmit={event => void inspect(event)} className="space-y-5">
       <label className="block text-sm">{t('GitHub repository URL', 'GitHub 저장소 URL')}<input type="url" disabled={Boolean(busy)} value={repository} onChange={event => {setRepository(event.target.value); resetInspection();}} placeholder="https://github.com/owner/my-module" required className="mt-2"/></label>
       <div className="grid sm:grid-cols-2 gap-5">
-        <label className="block text-sm">{t('Branch, tag or commit (blank uses the default branch)', '브랜치·태그·커밋 (빈칸이면 기본 브랜치)')}<input disabled={Boolean(busy)} value={ref} onChange={event => {setRef(event.target.value); resetInspection();}} placeholder="main 또는 40자리 커밋" className="mt-2"/></label>
+        <label className="block text-sm">{t('Branch, tag or commit (blank uses the default branch)', '브랜치·태그·커밋 (빈칸이면 기본 브랜치)')}<input disabled={Boolean(busy)} value={ref} onChange={event => {setRef(event.target.value); resetInspection();}} placeholder={t('main or a 40-character commit', 'main 또는 40자리 커밋')} className="mt-2"/></label>
         <label className="block text-sm">{t('Manifest path', 'manifest 경로')}<input disabled={Boolean(busy)} value={manifestPath} onChange={event => {setManifestPath(event.target.value); resetInspection();}} placeholder="module.json" className="mt-2"/></label>
       </div>
       <button className="button" disabled={Boolean(busy)}>{busy === 'inspect' ? t('Inspecting repository…', '저장소 검사 중…') : t('Inspect repository', '저장소 검사')}</button>
