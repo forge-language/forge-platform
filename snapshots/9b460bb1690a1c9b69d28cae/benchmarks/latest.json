@@ -6,55 +6,55 @@
   },
   "environment": {
     "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
-    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
     "logical_cpus": 4,
     "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.14.4",
-    "runner": "GitHub Actions 1000001499",
+    "runner": "GitHub Actions 1000001501",
     "runner_os": "Linux"
   },
-  "measured_at": "2026-12-23T03:09:18.213431+00:00",
+  "measured_at": "2026-12-23T10:01:58.806241+00:00",
   "repeats": 5,
-  "run_url": "https://github.com/forge-language/forge-benchmarks/actions/runs/51234741897",
+  "run_url": "https://github.com/forge-language/forge-benchmarks/actions/runs/51304274298",
   "runs": {
     "parser": [
       {
         "declarations": 100000,
         "iterations": 15,
-        "parse_seconds": 0.19643026,
-        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.196430260 realloc_calls=225\n",
+        "parse_seconds": 0.189835469,
+        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.189835469 realloc_calls=225\n",
         "realloc_calls": 225,
         "repeat": 1
       },
       {
         "declarations": 100000,
         "iterations": 15,
-        "parse_seconds": 0.19768909,
-        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.197689090 realloc_calls=225\n",
+        "parse_seconds": 0.186368933,
+        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.186368933 realloc_calls=225\n",
         "realloc_calls": 225,
         "repeat": 2
       },
       {
         "declarations": 100000,
         "iterations": 15,
-        "parse_seconds": 0.201070482,
-        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.201070482 realloc_calls=225\n",
+        "parse_seconds": 0.187105519,
+        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.187105519 realloc_calls=225\n",
         "realloc_calls": 225,
         "repeat": 3
       },
       {
         "declarations": 100000,
         "iterations": 15,
-        "parse_seconds": 0.193956389,
-        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.193956389 realloc_calls=225\n",
+        "parse_seconds": 0.187792148,
+        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.187792148 realloc_calls=225\n",
         "realloc_calls": 225,
         "repeat": 4
       },
       {
         "declarations": 100000,
         "iterations": 15,
-        "parse_seconds": 0.197798631,
-        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.197798631 realloc_calls=225\n",
+        "parse_seconds": 0.202574937,
+        "raw_stdout": "declarations=100000 iterations=15 parse_seconds=0.202574937 realloc_calls=225\n",
         "realloc_calls": 225,
         "repeat": 5
       }
@@ -64,141 +64,141 @@
         "case": "dispatch_10000_1",
         "completed": 10000.0,
         "coroutines": 10000.0,
-        "process_cpu_ms": 1.132,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,1.123,1.132,10000\n",
+        "process_cpu_ms": 0.589,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.576,0.589,10000\n",
         "repeat": 1,
-        "wall_ms": 1.123,
+        "wall_ms": 0.576,
         "workers": 1.0
       },
       {
         "case": "dispatch_10000_4",
         "completed": 10000.0,
         "coroutines": 10000.0,
-        "process_cpu_ms": 9.976,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,3.609,9.976,10000\n",
+        "process_cpu_ms": 6.995,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,2.392,6.995,10000\n",
         "repeat": 1,
-        "wall_ms": 3.609,
+        "wall_ms": 2.392,
+        "workers": 4.0
+      },
+      {
+        "case": "idle_50ms",
+        "process_cpu_ms": 0.447,
+        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.247,0.447\n",
+        "repeat": 1,
+        "wait_ms": 50.0,
+        "wall_ms": 50.247
+      },
+      {
+        "case": "idle_50ms",
+        "process_cpu_ms": 0.484,
+        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.299,0.484\n",
+        "repeat": 2,
+        "wait_ms": 50.0,
+        "wall_ms": 50.299
+      },
+      {
+        "case": "dispatch_10000_4",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 6.629,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,2.190,6.629,10000\n",
+        "repeat": 2,
+        "wall_ms": 2.19,
+        "workers": 4.0
+      },
+      {
+        "case": "dispatch_10000_1",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 0.593,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.581,0.593,10000\n",
+        "repeat": 2,
+        "wall_ms": 0.581,
+        "workers": 1.0
+      },
+      {
+        "case": "dispatch_10000_1",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 0.56,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.548,0.560,10000\n",
+        "repeat": 3,
+        "wall_ms": 0.548,
+        "workers": 1.0
+      },
+      {
+        "case": "dispatch_10000_4",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 7.027,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,2.355,7.027,10000\n",
+        "repeat": 3,
+        "wall_ms": 2.355,
+        "workers": 4.0
+      },
+      {
+        "case": "idle_50ms",
+        "process_cpu_ms": 0.502,
+        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.313,0.502\n",
+        "repeat": 3,
+        "wait_ms": 50.0,
+        "wall_ms": 50.313
+      },
+      {
+        "case": "idle_50ms",
+        "process_cpu_ms": 0.653,
+        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.401,0.653\n",
+        "repeat": 4,
+        "wait_ms": 50.0,
+        "wall_ms": 50.401
+      },
+      {
+        "case": "dispatch_10000_4",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 7.088,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,2.341,7.088,10000\n",
+        "repeat": 4,
+        "wall_ms": 2.341,
+        "workers": 4.0
+      },
+      {
+        "case": "dispatch_10000_1",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 0.59,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.577,0.590,10000\n",
+        "repeat": 4,
+        "wall_ms": 0.577,
+        "workers": 1.0
+      },
+      {
+        "case": "dispatch_10000_1",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 0.55,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.537,0.550,10000\n",
+        "repeat": 5,
+        "wall_ms": 0.537,
+        "workers": 1.0
+      },
+      {
+        "case": "dispatch_10000_4",
+        "completed": 10000.0,
+        "coroutines": 10000.0,
+        "process_cpu_ms": 7.223,
+        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,2.389,7.223,10000\n",
+        "repeat": 5,
+        "wall_ms": 2.389,
         "workers": 4.0
       },
       {
         "case": "idle_50ms",
         "process_cpu_ms": 0.486,
-        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.439,0.486\n",
-        "repeat": 1,
-        "wait_ms": 50.0,
-        "wall_ms": 50.439
-      },
-      {
-        "case": "idle_50ms",
-        "process_cpu_ms": 0.516,
-        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.285,0.516\n",
-        "repeat": 2,
-        "wait_ms": 50.0,
-        "wall_ms": 50.285
-      },
-      {
-        "case": "dispatch_10000_4",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 11.291,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,4.175,11.291,10000\n",
-        "repeat": 2,
-        "wall_ms": 4.175,
-        "workers": 4.0
-      },
-      {
-        "case": "dispatch_10000_1",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 0.863,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.859,0.863,10000\n",
-        "repeat": 2,
-        "wall_ms": 0.859,
-        "workers": 1.0
-      },
-      {
-        "case": "dispatch_10000_1",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 0.862,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.857,0.862,10000\n",
-        "repeat": 3,
-        "wall_ms": 0.857,
-        "workers": 1.0
-      },
-      {
-        "case": "dispatch_10000_4",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 8.445,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,3.184,8.445,10000\n",
-        "repeat": 3,
-        "wall_ms": 3.184,
-        "workers": 4.0
-      },
-      {
-        "case": "idle_50ms",
-        "process_cpu_ms": 0.52,
-        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.428,0.520\n",
-        "repeat": 3,
-        "wait_ms": 50.0,
-        "wall_ms": 50.428
-      },
-      {
-        "case": "idle_50ms",
-        "process_cpu_ms": 0.495,
-        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.278,0.495\n",
-        "repeat": 4,
-        "wait_ms": 50.0,
-        "wall_ms": 50.278
-      },
-      {
-        "case": "dispatch_10000_4",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 10.69,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,3.973,10.690,10000\n",
-        "repeat": 4,
-        "wall_ms": 3.973,
-        "workers": 4.0
-      },
-      {
-        "case": "dispatch_10000_1",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 0.919,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.919,0.919,10000\n",
-        "repeat": 4,
-        "wall_ms": 0.919,
-        "workers": 1.0
-      },
-      {
-        "case": "dispatch_10000_1",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 0.865,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,1,0.859,0.865,10000\n",
-        "repeat": 5,
-        "wall_ms": 0.859,
-        "workers": 1.0
-      },
-      {
-        "case": "dispatch_10000_4",
-        "completed": 10000.0,
-        "coroutines": 10000.0,
-        "process_cpu_ms": 8.575,
-        "raw_csv": "coroutines,workers,wall_ms,process_cpu_ms,completed\n10000,4,3.218,8.575,10000\n",
-        "repeat": 5,
-        "wall_ms": 3.218,
-        "workers": 4.0
-      },
-      {
-        "case": "idle_50ms",
-        "process_cpu_ms": 0.499,
-        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.336,0.499\n",
+        "raw_csv": "wait_ms,wall_ms,process_cpu_ms\n50,50.314,0.486\n",
         "repeat": 5,
         "wait_ms": 50.0,
-        "wall_ms": 50.336
+        "wall_ms": 50.314
       }
     ],
     "strings": [
@@ -208,7 +208,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 1,
-        "seconds": 0.000129519
+        "seconds": 9.9183e-05
       },
       {
         "bytes": 4096,
@@ -216,7 +216,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 1,
-        "seconds": 1.1112e-05
+        "seconds": 1.2829e-05
       },
       {
         "bytes": 4096,
@@ -224,7 +224,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 1,
-        "seconds": 0.003872364
+        "seconds": 0.003486736
       },
       {
         "bytes": 4096,
@@ -232,7 +232,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 1,
-        "seconds": 6.578e-06
+        "seconds": 4.907e-06
       },
       {
         "bytes": 4096,
@@ -240,7 +240,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 1,
-        "seconds": 0.000184413
+        "seconds": 0.000158448
       },
       {
         "bytes": 4096,
@@ -248,7 +248,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 1,
-        "seconds": 1.4792e-05
+        "seconds": 7.851e-06
       },
       {
         "bytes": 4096,
@@ -256,7 +256,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 1,
-        "seconds": 8.094e-06
+        "seconds": 5.788e-06
       },
       {
         "bytes": 4096,
@@ -264,7 +264,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 1,
-        "seconds": 1.373e-06
+        "seconds": 9.92e-07
       },
       {
         "bytes": 16384,
@@ -272,7 +272,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 1,
-        "seconds": 0.001690545
+        "seconds": 0.00150115
       },
       {
         "bytes": 16384,
@@ -280,7 +280,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 1,
-        "seconds": 9.731e-06
+        "seconds": 9.053e-06
       },
       {
         "bytes": 16384,
@@ -288,7 +288,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 1,
-        "seconds": 0.049584908
+        "seconds": 0.047719427
       },
       {
         "bytes": 16384,
@@ -296,7 +296,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 1,
-        "seconds": 1.8593e-05
+        "seconds": 1.8266e-05
       },
       {
         "bytes": 16384,
@@ -304,7 +304,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 1,
-        "seconds": 0.000419925
+        "seconds": 0.000432973
       },
       {
         "bytes": 16384,
@@ -312,7 +312,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 1,
-        "seconds": 1.1898e-05
+        "seconds": 7.922e-06
       },
       {
         "bytes": 16384,
@@ -320,7 +320,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 1,
-        "seconds": 5.4597e-05
+        "seconds": 5.555e-05
       },
       {
         "bytes": 16384,
@@ -328,7 +328,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 1,
-        "seconds": 2.819e-06
+        "seconds": 2.774e-06
       },
       {
         "bytes": 65536,
@@ -336,7 +336,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 1,
-        "seconds": 0.04023118
+        "seconds": 0.038054797
       },
       {
         "bytes": 65536,
@@ -344,7 +344,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 1,
-        "seconds": 3.9413e-05
+        "seconds": 3.6494e-05
       },
       {
         "bytes": 65536,
@@ -352,7 +352,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 1,
-        "seconds": 0.002567744
+        "seconds": 0.002460849
       },
       {
         "bytes": 65536,
@@ -360,7 +360,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 1,
-        "seconds": 1.2458e-05
+        "seconds": 8.393e-06
       },
       {
         "bytes": 65536,
@@ -368,7 +368,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 1,
-        "seconds": 0.001301792
+        "seconds": 0.001230385
       },
       {
         "bytes": 65536,
@@ -376,7 +376,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 1,
-        "seconds": 1.4129e-05
+        "seconds": 1.3249e-05
       },
       {
         "bytes": 4096,
@@ -384,7 +384,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 2,
-        "seconds": 0.000104432
+        "seconds": 9.9618e-05
       },
       {
         "bytes": 4096,
@@ -392,7 +392,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 2,
-        "seconds": 9.903e-06
+        "seconds": 1.0836e-05
       },
       {
         "bytes": 4096,
@@ -400,7 +400,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 2,
-        "seconds": 0.00322616
+        "seconds": 0.003429696
       },
       {
         "bytes": 4096,
@@ -408,7 +408,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 2,
-        "seconds": 5.434e-06
+        "seconds": 4.056e-06
       },
       {
         "bytes": 4096,
@@ -416,7 +416,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 2,
-        "seconds": 0.000149667
+        "seconds": 0.000158605
       },
       {
         "bytes": 4096,
@@ -424,7 +424,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 2,
-        "seconds": 1.1859e-05
+        "seconds": 7.851e-06
       },
       {
         "bytes": 4096,
@@ -432,7 +432,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 2,
-        "seconds": 5.91e-06
+        "seconds": 5.758e-06
       },
       {
         "bytes": 4096,
@@ -440,7 +440,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 2,
-        "seconds": 1.116e-06
+        "seconds": 1.092e-06
       },
       {
         "bytes": 16384,
@@ -448,7 +448,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 2,
-        "seconds": 0.001472057
+        "seconds": 0.001463881
       },
       {
         "bytes": 16384,
@@ -456,7 +456,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 2,
-        "seconds": 9.609e-06
+        "seconds": 9.043e-06
       },
       {
         "bytes": 16384,
@@ -464,7 +464,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 2,
-        "seconds": 0.050381977
+        "seconds": 0.049245232
       },
       {
         "bytes": 16384,
@@ -472,7 +472,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 2,
-        "seconds": 3.5368e-05
+        "seconds": 1.4231e-05
       },
       {
         "bytes": 16384,
@@ -480,7 +480,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 2,
-        "seconds": 0.000472793
+        "seconds": 0.000428375
       },
       {
         "bytes": 16384,
@@ -488,7 +488,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 2,
-        "seconds": 1.1892e-05
+        "seconds": 7.912e-06
       },
       {
         "bytes": 16384,
@@ -496,7 +496,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 2,
-        "seconds": 5.52e-05
+        "seconds": 5.5061e-05
       },
       {
         "bytes": 16384,
@@ -504,7 +504,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 2,
-        "seconds": 2.73e-06
+        "seconds": 2.734e-06
       },
       {
         "bytes": 65536,
@@ -512,7 +512,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 2,
-        "seconds": 0.040243434
+        "seconds": 0.038181357
       },
       {
         "bytes": 65536,
@@ -520,7 +520,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 2,
-        "seconds": 3.9136e-05
+        "seconds": 3.6424e-05
       },
       {
         "bytes": 65536,
@@ -528,7 +528,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 2,
-        "seconds": 0.002642715
+        "seconds": 0.002460268
       },
       {
         "bytes": 65536,
@@ -536,7 +536,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 2,
-        "seconds": 1.2412e-05
+        "seconds": 8.372e-06
       },
       {
         "bytes": 65536,
@@ -544,7 +544,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 2,
-        "seconds": 0.00130355
+        "seconds": 0.001230865
       },
       {
         "bytes": 65536,
@@ -552,7 +552,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 2,
-        "seconds": 1.3819e-05
+        "seconds": 1.313e-05
       },
       {
         "bytes": 4096,
@@ -560,7 +560,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 3,
-        "seconds": 0.000103602
+        "seconds": 0.000100279
       },
       {
         "bytes": 4096,
@@ -568,7 +568,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 3,
-        "seconds": 8.814e-06
+        "seconds": 1.0886e-05
       },
       {
         "bytes": 4096,
@@ -576,7 +576,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 3,
-        "seconds": 0.003173557
+        "seconds": 0.00336508
       },
       {
         "bytes": 4096,
@@ -584,7 +584,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 3,
-        "seconds": 5.865e-06
+        "seconds": 3.866e-06
       },
       {
         "bytes": 4096,
@@ -592,7 +592,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 3,
-        "seconds": 0.000148089
+        "seconds": 0.000158746
       },
       {
         "bytes": 4096,
@@ -600,7 +600,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 3,
-        "seconds": 1.184e-05
+        "seconds": 7.852e-06
       },
       {
         "bytes": 4096,
@@ -608,7 +608,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 3,
-        "seconds": 5.879e-06
+        "seconds": 5.749e-06
       },
       {
         "bytes": 4096,
@@ -616,7 +616,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 3,
-        "seconds": 1.094e-06
+        "seconds": 1.001e-06
       },
       {
         "bytes": 16384,
@@ -624,7 +624,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 3,
-        "seconds": 0.001501983
+        "seconds": 0.00148351
       },
       {
         "bytes": 16384,
@@ -632,7 +632,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 3,
-        "seconds": 9.609e-06
+        "seconds": 9.033e-06
       },
       {
         "bytes": 16384,
@@ -640,7 +640,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 3,
-        "seconds": 0.049228281
+        "seconds": 0.046930596
       },
       {
         "bytes": 16384,
@@ -648,7 +648,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 3,
-        "seconds": 1.7839e-05
+        "seconds": 1.3901e-05
       },
       {
         "bytes": 16384,
@@ -656,7 +656,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 3,
-        "seconds": 0.000444679
+        "seconds": 0.000421855
       },
       {
         "bytes": 16384,
@@ -664,7 +664,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 3,
-        "seconds": 1.1957e-05
+        "seconds": 7.922e-06
       },
       {
         "bytes": 16384,
@@ -672,7 +672,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 3,
-        "seconds": 5.4884e-05
+        "seconds": 5.4681e-05
       },
       {
         "bytes": 16384,
@@ -680,7 +680,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 3,
-        "seconds": 3.095e-06
+        "seconds": 2.694e-06
       },
       {
         "bytes": 65536,
@@ -688,7 +688,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 3,
-        "seconds": 0.040236103
+        "seconds": 0.037950699
       },
       {
         "bytes": 65536,
@@ -696,7 +696,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 3,
-        "seconds": 3.9317e-05
+        "seconds": 3.6334e-05
       },
       {
         "bytes": 65536,
@@ -704,7 +704,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 3,
-        "seconds": 0.002566397
+        "seconds": 0.002467178
       },
       {
         "bytes": 65536,
@@ -712,7 +712,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 3,
-        "seconds": 2.1821e-05
+        "seconds": 8.383e-06
       },
       {
         "bytes": 65536,
@@ -720,7 +720,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 3,
-        "seconds": 0.001334397
+        "seconds": 0.001236934
       },
       {
         "bytes": 65536,
@@ -728,7 +728,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 3,
-        "seconds": 1.4766e-05
+        "seconds": 1.326e-05
       },
       {
         "bytes": 4096,
@@ -736,7 +736,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 4,
-        "seconds": 0.000103663
+        "seconds": 9.8065e-05
       },
       {
         "bytes": 4096,
@@ -744,7 +744,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 4,
-        "seconds": 9.529e-06
+        "seconds": 1.0606e-05
       },
       {
         "bytes": 4096,
@@ -752,7 +752,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 4,
-        "seconds": 0.003249899
+        "seconds": 0.003378649
       },
       {
         "bytes": 4096,
@@ -760,7 +760,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 4,
-        "seconds": 5.585e-06
+        "seconds": 3.815e-06
       },
       {
         "bytes": 4096,
@@ -768,7 +768,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 4,
-        "seconds": 0.000149236
+        "seconds": 0.000159636
       },
       {
         "bytes": 4096,
@@ -776,7 +776,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 4,
-        "seconds": 1.1842e-05
+        "seconds": 7.851e-06
       },
       {
         "bytes": 4096,
@@ -784,7 +784,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 4,
-        "seconds": 6.392e-06
+        "seconds": 5.749e-06
       },
       {
         "bytes": 4096,
@@ -792,7 +792,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 4,
-        "seconds": 1.028e-06
+        "seconds": 1.012e-06
       },
       {
         "bytes": 16384,
@@ -800,7 +800,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 4,
-        "seconds": 0.001474506
+        "seconds": 0.001456309
       },
       {
         "bytes": 16384,
@@ -808,7 +808,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 4,
-        "seconds": 9.816e-06
+        "seconds": 9.013e-06
       },
       {
         "bytes": 16384,
@@ -816,7 +816,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 4,
-        "seconds": 0.049964205
+        "seconds": 0.04905233
       },
       {
         "bytes": 16384,
@@ -824,7 +824,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 4,
-        "seconds": 1.7817e-05
+        "seconds": 1.8207e-05
       },
       {
         "bytes": 16384,
@@ -832,7 +832,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 4,
-        "seconds": 0.00040849
+        "seconds": 0.000421485
       },
       {
         "bytes": 16384,
@@ -840,7 +840,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 4,
-        "seconds": 1.1898e-05
+        "seconds": 7.922e-06
       },
       {
         "bytes": 16384,
@@ -848,7 +848,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 4,
-        "seconds": 5.5322e-05
+        "seconds": 6.6699e-05
       },
       {
         "bytes": 16384,
@@ -856,7 +856,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 4,
-        "seconds": 2.839e-06
+        "seconds": 2.694e-06
       },
       {
         "bytes": 65536,
@@ -864,7 +864,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 4,
-        "seconds": 0.040376277
+        "seconds": 0.038071588
       },
       {
         "bytes": 65536,
@@ -872,7 +872,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 4,
-        "seconds": 3.857e-05
+        "seconds": 3.6354e-05
       },
       {
         "bytes": 65536,
@@ -880,7 +880,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 4,
-        "seconds": 0.002564769
+        "seconds": 0.002450023
       },
       {
         "bytes": 65536,
@@ -888,7 +888,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 4,
-        "seconds": 1.2401e-05
+        "seconds": 8.383e-06
       },
       {
         "bytes": 65536,
@@ -896,7 +896,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 4,
-        "seconds": 0.001300989
+        "seconds": 0.001234771
       },
       {
         "bytes": 65536,
@@ -904,7 +904,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 4,
-        "seconds": 1.3793e-05
+        "seconds": 1.3079e-05
       },
       {
         "bytes": 4096,
@@ -912,7 +912,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 5,
-        "seconds": 0.000109078
+        "seconds": 0.000100039
       },
       {
         "bytes": 4096,
@@ -920,7 +920,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 5,
-        "seconds": 9.32e-06
+        "seconds": 1.5393e-05
       },
       {
         "bytes": 4096,
@@ -928,7 +928,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 5,
-        "seconds": 0.003210975
+        "seconds": 0.003420341
       },
       {
         "bytes": 4096,
@@ -936,7 +936,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 5,
-        "seconds": 7.256e-06
+        "seconds": 3.795e-06
       },
       {
         "bytes": 4096,
@@ -944,7 +944,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 5,
-        "seconds": 0.000173033
+        "seconds": 0.000158775
       },
       {
         "bytes": 4096,
@@ -952,7 +952,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 5,
-        "seconds": 1.1854e-05
+        "seconds": 7.841e-06
       },
       {
         "bytes": 4096,
@@ -960,7 +960,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 5,
-        "seconds": 6.033e-06
+        "seconds": 5.789e-06
       },
       {
         "bytes": 4096,
@@ -968,7 +968,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 5,
-        "seconds": 1.156e-06
+        "seconds": 1.032e-06
       },
       {
         "bytes": 16384,
@@ -976,7 +976,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 5,
-        "seconds": 0.001489354
+        "seconds": 0.001448458
       },
       {
         "bytes": 16384,
@@ -984,7 +984,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 5,
-        "seconds": 9.724e-06
+        "seconds": 9.034e-06
       },
       {
         "bytes": 16384,
@@ -992,7 +992,7 @@
         "implementation": "legacy",
         "operation": "append",
         "repeat": 5,
-        "seconds": 0.049815567
+        "seconds": 0.047187084
       },
       {
         "bytes": 16384,
@@ -1000,7 +1000,7 @@
         "implementation": "builder",
         "operation": "append",
         "repeat": 5,
-        "seconds": 1.8409e-05
+        "seconds": 1.4241e-05
       },
       {
         "bytes": 16384,
@@ -1008,7 +1008,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 5,
-        "seconds": 0.000449619
+        "seconds": 0.000416347
       },
       {
         "bytes": 16384,
@@ -1016,7 +1016,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 5,
-        "seconds": 1.1961e-05
+        "seconds": 7.912e-06
       },
       {
         "bytes": 16384,
@@ -1024,7 +1024,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 5,
-        "seconds": 7.572e-05
+        "seconds": 5.4291e-05
       },
       {
         "bytes": 16384,
@@ -1032,7 +1032,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 5,
-        "seconds": 2.845e-06
+        "seconds": 2.824e-06
       },
       {
         "bytes": 65536,
@@ -1040,7 +1040,7 @@
         "implementation": "legacy",
         "operation": "scan",
         "repeat": 5,
-        "seconds": 0.040283812
+        "seconds": 0.038068173
       },
       {
         "bytes": 65536,
@@ -1048,7 +1048,7 @@
         "implementation": "view",
         "operation": "scan",
         "repeat": 5,
-        "seconds": 3.8658e-05
+        "seconds": 3.6234e-05
       },
       {
         "bytes": 65536,
@@ -1056,7 +1056,7 @@
         "implementation": "substring",
         "operation": "match",
         "repeat": 5,
-        "seconds": 0.00256959
+        "seconds": 0.002464584
       },
       {
         "bytes": 65536,
@@ -1064,7 +1064,7 @@
         "implementation": "view",
         "operation": "match",
         "repeat": 5,
-        "seconds": 1.2393e-05
+        "seconds": 8.362e-06
       },
       {
         "bytes": 65536,
@@ -1072,7 +1072,7 @@
         "implementation": "substring",
         "operation": "append_slice",
         "repeat": 5,
-        "seconds": 0.001309432
+        "seconds": 0.001232707
       },
       {
         "bytes": 65536,
@@ -1080,7 +1080,7 @@
         "implementation": "view",
         "operation": "append_slice",
         "repeat": 5,
-        "seconds": 1.454e-05
+        "seconds": 1.2939e-05
       }
     ]
   },
@@ -1110,9 +1110,9 @@
   "summary": {
     "parser": {
       "parse_seconds": {
-        "max": 0.201070482,
-        "median": 0.19768909,
-        "min": 0.193956389
+        "max": 0.202574937,
+        "median": 0.187792148,
+        "min": 0.186368933
       },
       "realloc_calls": {
         "max": 225,
@@ -1124,40 +1124,40 @@
       {
         "case": "dispatch_10000_1",
         "process_cpu_ms": {
-          "max": 1.132,
-          "median": 0.865,
-          "min": 0.862
+          "max": 0.593,
+          "median": 0.589,
+          "min": 0.55
         },
         "wall_ms": {
-          "max": 1.123,
-          "median": 0.859,
-          "min": 0.857
+          "max": 0.581,
+          "median": 0.576,
+          "min": 0.537
         }
       },
       {
         "case": "dispatch_10000_4",
         "process_cpu_ms": {
-          "max": 11.291,
-          "median": 9.976,
-          "min": 8.445
+          "max": 7.223,
+          "median": 7.027,
+          "min": 6.629
         },
         "wall_ms": {
-          "max": 4.175,
-          "median": 3.609,
-          "min": 3.184
+          "max": 2.392,
+          "median": 2.355,
+          "min": 2.19
         }
       },
       {
         "case": "idle_50ms",
         "process_cpu_ms": {
-          "max": 0.52,
-          "median": 0.499,
-          "min": 0.486
+          "max": 0.653,
+          "median": 0.486,
+          "min": 0.447
         },
         "wall_ms": {
-          "max": 50.439,
-          "median": 50.336,
-          "min": 50.278
+          "max": 50.401,
+          "median": 50.313,
+          "min": 50.247
         }
       }
     ],
@@ -1165,189 +1165,189 @@
       {
         "algorithms": {
           "builder": {
-            "max_seconds": 7.256e-06,
-            "median_seconds": 5.865e-06,
-            "min_seconds": 5.434e-06
+            "max_seconds": 4.907e-06,
+            "median_seconds": 3.866e-06,
+            "min_seconds": 3.795e-06
           },
           "legacy": {
-            "max_seconds": 0.003872364,
-            "median_seconds": 0.00322616,
-            "min_seconds": 0.003173557
+            "max_seconds": 0.003486736,
+            "median_seconds": 0.003420341,
+            "min_seconds": 0.00336508
           }
         },
         "bytes": 4096,
         "operation": "append",
-        "speedup": 550.0699062233589
+        "speedup": 884.7234868080703
       },
       {
         "algorithms": {
           "builder": {
-            "max_seconds": 3.5368e-05,
-            "median_seconds": 1.8409e-05,
-            "min_seconds": 1.7817e-05
+            "max_seconds": 1.8266e-05,
+            "median_seconds": 1.4241e-05,
+            "min_seconds": 1.3901e-05
           },
           "legacy": {
-            "max_seconds": 0.050381977,
-            "median_seconds": 0.049815567,
-            "min_seconds": 0.049228281
+            "max_seconds": 0.049245232,
+            "median_seconds": 0.047719427,
+            "min_seconds": 0.046930596
           }
         },
         "bytes": 16384,
         "operation": "append",
-        "speedup": 2706.0441631810527
+        "speedup": 3350.8480443789063
       },
       {
         "algorithms": {
           "substring": {
-            "max_seconds": 8.094e-06,
-            "median_seconds": 6.033e-06,
-            "min_seconds": 5.879e-06
+            "max_seconds": 5.789e-06,
+            "median_seconds": 5.758e-06,
+            "min_seconds": 5.749e-06
           },
           "view": {
-            "max_seconds": 1.373e-06,
-            "median_seconds": 1.116e-06,
-            "min_seconds": 1.028e-06
+            "max_seconds": 1.092e-06,
+            "median_seconds": 1.012e-06,
+            "min_seconds": 9.92e-07
           }
         },
         "bytes": 4096,
         "operation": "append_slice",
-        "speedup": 5.405913978494623
+        "speedup": 5.689723320158103
       },
       {
         "algorithms": {
           "substring": {
-            "max_seconds": 7.572e-05,
-            "median_seconds": 5.52e-05,
-            "min_seconds": 5.4597e-05
+            "max_seconds": 6.6699e-05,
+            "median_seconds": 5.5061e-05,
+            "min_seconds": 5.4291e-05
           },
           "view": {
-            "max_seconds": 3.095e-06,
-            "median_seconds": 2.839e-06,
-            "min_seconds": 2.73e-06
+            "max_seconds": 2.824e-06,
+            "median_seconds": 2.734e-06,
+            "min_seconds": 2.694e-06
           }
         },
         "bytes": 16384,
         "operation": "append_slice",
-        "speedup": 19.443466009158154
+        "speedup": 20.139356254572057
       },
       {
         "algorithms": {
           "substring": {
-            "max_seconds": 0.001334397,
-            "median_seconds": 0.00130355,
-            "min_seconds": 0.001300989
+            "max_seconds": 0.001236934,
+            "median_seconds": 0.001232707,
+            "min_seconds": 0.001230385
           },
           "view": {
-            "max_seconds": 1.4766e-05,
-            "median_seconds": 1.4129e-05,
-            "min_seconds": 1.3793e-05
+            "max_seconds": 1.326e-05,
+            "median_seconds": 1.313e-05,
+            "min_seconds": 1.2939e-05
           }
         },
         "bytes": 65536,
         "operation": "append_slice",
-        "speedup": 92.26059876849035
+        "speedup": 93.88476770754
       },
       {
         "algorithms": {
           "substring": {
-            "max_seconds": 0.000184413,
-            "median_seconds": 0.000149667,
-            "min_seconds": 0.000148089
+            "max_seconds": 0.000159636,
+            "median_seconds": 0.000158746,
+            "min_seconds": 0.000158448
           },
           "view": {
-            "max_seconds": 1.4792e-05,
-            "median_seconds": 1.1854e-05,
-            "min_seconds": 1.184e-05
+            "max_seconds": 7.852e-06,
+            "median_seconds": 7.851e-06,
+            "min_seconds": 7.841e-06
           }
         },
         "bytes": 4096,
         "operation": "match",
-        "speedup": 12.625864687025476
+        "speedup": 20.219844605782704
       },
       {
         "algorithms": {
           "substring": {
-            "max_seconds": 0.000472793,
-            "median_seconds": 0.000444679,
-            "min_seconds": 0.00040849
+            "max_seconds": 0.000432973,
+            "median_seconds": 0.000421855,
+            "min_seconds": 0.000416347
           },
           "view": {
-            "max_seconds": 1.1961e-05,
-            "median_seconds": 1.1898e-05,
-            "min_seconds": 1.1892e-05
+            "max_seconds": 7.922e-06,
+            "median_seconds": 7.922e-06,
+            "min_seconds": 7.912e-06
           }
         },
         "bytes": 16384,
         "operation": "match",
-        "speedup": 37.374264582282734
+        "speedup": 53.251072961373396
       },
       {
         "algorithms": {
           "substring": {
-            "max_seconds": 0.002642715,
-            "median_seconds": 0.002567744,
-            "min_seconds": 0.002564769
+            "max_seconds": 0.002467178,
+            "median_seconds": 0.002460849,
+            "min_seconds": 0.002450023
           },
           "view": {
-            "max_seconds": 2.1821e-05,
-            "median_seconds": 1.2412e-05,
-            "min_seconds": 1.2393e-05
+            "max_seconds": 8.393e-06,
+            "median_seconds": 8.383e-06,
+            "min_seconds": 8.362e-06
           }
         },
         "bytes": 65536,
         "operation": "match",
-        "speedup": 206.87592652271994
+        "speedup": 293.5523082428725
       },
       {
         "algorithms": {
           "legacy": {
-            "max_seconds": 0.000129519,
-            "median_seconds": 0.000104432,
-            "min_seconds": 0.000103602
+            "max_seconds": 0.000100279,
+            "median_seconds": 9.9618e-05,
+            "min_seconds": 9.8065e-05
           },
           "view": {
-            "max_seconds": 1.1112e-05,
-            "median_seconds": 9.529e-06,
-            "min_seconds": 8.814e-06
+            "max_seconds": 1.5393e-05,
+            "median_seconds": 1.0886e-05,
+            "min_seconds": 1.0606e-05
           }
         },
         "bytes": 4096,
         "operation": "scan",
-        "speedup": 10.959387134011964
+        "speedup": 9.151019658276685
       },
       {
         "algorithms": {
           "legacy": {
-            "max_seconds": 0.001690545,
-            "median_seconds": 0.001489354,
-            "min_seconds": 0.001472057
+            "max_seconds": 0.00150115,
+            "median_seconds": 0.001463881,
+            "min_seconds": 0.001448458
           },
           "view": {
-            "max_seconds": 9.816e-06,
-            "median_seconds": 9.724e-06,
-            "min_seconds": 9.609e-06
+            "max_seconds": 9.053e-06,
+            "median_seconds": 9.034e-06,
+            "min_seconds": 9.013e-06
           }
         },
         "bytes": 16384,
         "operation": "scan",
-        "speedup": 153.16269025092555
+        "speedup": 162.04128846579587
       },
       {
         "algorithms": {
           "legacy": {
-            "max_seconds": 0.040376277,
-            "median_seconds": 0.040243434,
-            "min_seconds": 0.04023118
+            "max_seconds": 0.038181357,
+            "median_seconds": 0.038068173,
+            "min_seconds": 0.037950699
           },
           "view": {
-            "max_seconds": 3.9413e-05,
-            "median_seconds": 3.9136e-05,
-            "min_seconds": 3.857e-05
+            "max_seconds": 3.6494e-05,
+            "median_seconds": 3.6354e-05,
+            "min_seconds": 3.6234e-05
           }
         },
         "bytes": 65536,
         "operation": "scan",
-        "speedup": 1028.2970666394112
+        "speedup": 1047.1522528470043
       }
     ]
   }
