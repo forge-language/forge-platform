@@ -1,4 +1,28 @@
 import {test,expect} from '../frontend/node_modules/@playwright/test/index';
+test('security reporting from the footer and a direct visit',async({page})=>{
+ await page.goto('/docs');
+ await page.locator('footer a[href="/security"]').click();
+ await expect(page).toHaveURL(/\/security$/);
+ await expect(page.locator('main h1')).toBeVisible();
+ await page.getByRole('combobox').selectOption('ko');
+ await expect(page.locator('html')).toHaveAttribute('lang','ko');
+ await page.reload();
+ for(const repo of ['forge','forge-runtime','forge-stdlib']){
+  await expect(page.locator(`main a[href="https://github.com/forge-language/${repo}/security/advisories/new"]`)).toBeVisible();
+ }
+});
+
+test('security.txt serves disclosure metadata instead of the SPA',async({request})=>{
+ const response=await request.get('/.well-known/security.txt');
+ expect(response.status()).toBe(200);
+ expect(response.headers()['content-type']).toMatch(/^text\/plain\b/i);
+ const lines=(await response.text()).split(/\r?\n/);
+ expect(lines).toEqual(expect.arrayContaining(['Contact: https://forge-lang.org/security',
+  'Canonical: https://forge-lang.org/.well-known/security.txt','Policy: https://forge-lang.org/security',
+  'Preferred-Languages: en, ko']));
+ const expires=lines.find(line=>line.startsWith('Expires: '));
+ expect(Date.parse(expires?.slice(9)??'')).toBeGreaterThan(Date.now());
+});
 test('community invite remains accessible across pages and narrow screens',async({page})=>{
  for (const width of [320,390,1280]) {
   await page.setViewportSize({width,height:844});

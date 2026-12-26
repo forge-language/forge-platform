@@ -45,7 +45,7 @@ def publish_files(bucket, directory):
 
     def publish(path):
         relative = path.relative_to(directory).as_posix()
-        if relative in ("50x.html", "install.sh") or relative.startswith("."):
+        if relative in ("50x.html", "install.sh") or (relative.startswith(".") and relative != ".well-known/security.txt"):
             return
         data = path.read_bytes()
         if relative.startswith("assets/"):
@@ -76,7 +76,8 @@ def publish_files(bucket, directory):
         for entry in pool.map(publish, files):
             if entry:
                 mapped[entry[0]] = entry[1]
-    for required in ("/index.html", "/logo.webp", "/playground/runner.html", "/playground/compiler.wasm"):
+    for required in ("/index.html", "/logo.webp", "/playground/runner.html", "/playground/compiler.wasm",
+                     "/.well-known/security.txt"):
         if required not in mapped:
             raise RuntimeError("Incomplete site image: " + required)
     return mapped
@@ -86,7 +87,8 @@ def verify(host, digest, directory):
     with tempfile.TemporaryDirectory(prefix="forge-probe-") as temporary:
         header_file = Path(temporary) / "headers"
         body_file = Path(temporary) / "body"
-        for path in ("/", "/play", "/learn", "/logo.webp", "/playground/runner.html", "/playground/compiler.wasm"):
+        for path in ("/", "/play", "/learn", "/logo.webp", "/playground/runner.html", "/playground/compiler.wasm",
+                     "/.well-known/security.txt"):
             local = directory / ("index.html" if path in ("/", "/play", "/learn") else path.lstrip("/"))
             for attempt in range(12):
                 subprocess.run(["curl", "--fail", "--silent", "--show-error", "--max-time", "30",

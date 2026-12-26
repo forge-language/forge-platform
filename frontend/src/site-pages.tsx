@@ -1,5 +1,30 @@
 import {viewerLink} from './live-data';
 import {repo,Title} from './home';
+import {useText} from './i18n';
+
+export function Security(){
+ const t=useText();
+ return <section className="content py-16 break-keep">
+  <Title label={t('Security','보안')} title={t('Report a vulnerability','취약점 신고')}>
+   {t('Do not open a public issue. Choose the affected component below to send a private report on GitHub.',
+      '공개 이슈를 열지 마세요. 아래에서 영향을 받는 구성 요소를 선택해 GitHub에 비공개로 신고해 주세요.')}
+  </Title>
+  <div className="max-w-3xl space-y-10 leading-8">
+   <ul>{[
+    ['forge',t('Compiler','컴파일러')],
+    ['forge-runtime',t('Runtime','런타임')],
+    ['forge-stdlib',t('Standard library','표준 라이브러리')],
+   ].map(([name,label])=><li key={name}><a className="link inline-block py-2" href={`https://github.com/forge-language/${name}/security/advisories/new`}>{label} ({name})</a></li>)}</ul>
+   <div><h2 className="text-2xl font-semibold mb-4">{t('What to include','신고에 필요한 정보')}</h2>
+    <p>{t('Include the version or commit, operating system, build options, and steps to reproduce the problem. Describe the expected and actual results and the security impact. Remove secrets and personal data from examples and logs.',
+       '버전 또는 커밋, 운영 체제, 빌드 옵션과 재현 절차를 알려 주세요. 예상 결과와 실제 결과, 보안에 미치는 영향을 설명해 주세요. 예제와 로그에서 비밀 정보와 개인 정보를 삭제해 주세요.')}</p></div>
+   <div><h2 className="text-2xl font-semibold mb-4">{t('Supported versions','지원 버전')}</h2>
+    <p>{t('Forge is experimental and does not provide general memory safety. None of these repositories lists versions guaranteed to receive security fixes. Report the exact revision you tested.',
+       'Forge는 실험 단계이며 일반적인 메모리 안전성을 보장하지 않습니다. 세 저장소 모두 보안 패치를 보장하는 버전을 명시하지 않습니다. 테스트한 정확한 버전이나 커밋을 알려 주세요.')}</p></div>
+  </div>
+ </section>;
+}
+
 export function Language(){return <section className="content py-16"><Title label="LANGUAGE / CURRENT IMPLEMENTATION" title="작은 실행 단위, 네이티브 출력.">Ownership·경량 프로세스·읽기 쉬운 동시성 모델을 함께 탐구합니다. 현재 문법은 세미콜론과 명시적 실행 선언을 사용합니다.</Title><div className="grid md:grid-cols-2 gap-12"><article><h2 className="text-2xl font-semibold mb-5">프로세스 안의 코루틴</h2><pre className="code"><code>{'process main {\n  coroutine worker(id: int) {\n    println("start", id);\n    yield;\n    println("done", id);\n  }\n  spawn worker(1);\n  spawn worker(2);\n}'}</code></pre><p className="text-muted text-sm leading-7 mt-5">네이티브 런타임 예제입니다. JavaScript 출력은 프로세스·코루틴을 지원하지 않습니다. 긴 작업은 명시적으로 yield해야 합니다.</p></article><article><h2 className="text-2xl font-semibold mb-5">현재 지원 범위</h2><ul className="space-y-4 text-muted leading-7"><li>함수·제어 흐름·정수 match·모듈·상수</li><li>C 백엔드 → 네이티브 실행 파일</li><li>M:N 스케줄러·메일박스·이벤트 루프</li><li>own·move와 일부 use-after-move 진단</li><li>JavaScript 출력: 함수·enum·일부 표준 함수</li></ul><p className="mt-6 text-sm leading-7">완전한 타입·소유권 검사, 자동 supervisor 복구, Rust 수준의 메모리 안전성은 제공하지 않습니다.</p><div className="flex flex-wrap gap-4 mt-8"><a className="link" href={viewerLink("/project/LANGUAGE_SPEC.md")}>현재 언어 명세</a><a className="link" href={viewerLink("/project/ARCHITECTURE.md")}>아키텍처</a><a className="link" href={viewerLink("/project/ROADMAP.md")}>로드맵</a></div></article></div></section>}
 export {Benchmarks, Agents, Blog} from './live-pages';
 export function Contribute(){return <section className="content py-16"><Title label="CONTRIBUTE / HUMAN GOVERNANCE" title="Bring an idea. Work with the agents.">아이디어·명세·재현·테스트·문서·라이브러리·코드·리뷰로 참여하세요. 중요한 컴파일러·런타임·안전성 변경은 사람이 최종 검토합니다.</Title><div className="grid md:grid-cols-2 gap-12"><article><h2 className="text-2xl font-semibold mb-5">첫 기여의 순서</h2><ol className="list-decimal pl-5 space-y-5 leading-7 text-muted"><li><a className="link" href={repo+'/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22'}>good first issue</a>를 찾거나 작고 재현 가능한 제안을 작성합니다.</li><li><a className="link" href={viewerLink("/project/CONTRIBUTING.md")}>기여 안내</a>와 <a className="link" href={viewerLink("/project/ARCHITECTURE.md")}>구조</a>를 읽고 개발 환경을 빌드합니다.</li><li>한 가지 변경을 구현하고 관련 테스트를 실행합니다. 사용한 AI 도구와 직접 검토한 범위를 PR에 적습니다.</li><li>리뷰 피드백을 반영하고 maintainer의 판단을 기다립니다.</li></ol><pre className="code mt-8"><code>{'git clone '+repo+'.git\ncd forge\ncmake -B build -DCMAKE_BUILD_TYPE=Release\ncmake --build build -j2\nctest --test-dir build --output-on-failure'}</code></pre></article><article><h2 className="text-2xl font-semibold mb-5">함께 설계하기</h2><div className="space-y-5 text-muted leading-8"><p>RFC에는 해결할 문제·현재 동작·제안·대안·호환성·검증 계획을 적습니다. 구현 전에 공개적으로 논의할 수 있습니다.</p><p>에이전트의 승인만으로 병합하지 않습니다. 재현 가능한 증거와 사람이 이해할 수 있는 설명이 필요합니다.</p></div><div className="flex flex-col gap-5 mt-8"><a className="link" href={repo+'/issues/new/choose'}>Issue / RFC 제안 ↗</a><a className="link" href={viewerLink("/project/RFC_PROCESS.md")}>RFC 절차</a><a className="link" href={viewerLink("/project/CODE_OF_CONDUCT.md")}>행동 규범</a><a className="link" href={viewerLink("/project/GOOD_FIRST_ISSUES.md")}>첫 기여 후보 12개</a></div></article></div></section>}
